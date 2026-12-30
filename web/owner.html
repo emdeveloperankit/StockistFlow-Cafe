@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="hi-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StockistFlow · Owner</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/cup.svg" />
+  </head>
+  <body>
+    <main class="owner">
+      <header class="flex between">
+        <span class="brand">StockistFlow Cafe</span>
+        <div class="flex">
+          <span class="pill green">Local CRM</span
+          ><a href="/" target="_blank" rel="noopener">Customer form ↗</a
+          ><button class="ghost" id="logout">Lock</button>
+        </div>
+      </header>
+      <div class="notice" role="status" id="message"></div>
+      <div id="locked" class="panel" hidden>
+        <h3>Owner login</h3>
+        Terminal mein jo private link mila hai, use isi laptop par kholein.
+      </div>
+      <div id="desk" hidden>
+        <h1>Rewards counter</h1>
+        <div class="flex between">
+          <span class="sub" id="syncState"></span
+          ><button class="ghost" id="reload">Refresh</button>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <nav id="tabs"></nav>
+        <section id="home">
+          <div class="twocol">
+            <div class="panel">
+              <h2>Bill par chhoot</h2>
+              <p class="sub">
+                Pehle code check karein. Payment milne par hi redeem karein.
+              </p>
+              <form id="billing">
+                <label
+                  >Coupon code<input
+                    id="coupon"
+                    required
+                    autocomplete="off"
+                    placeholder="ABCDE-12345"
+                /></label>
+                <div class="row">
+                  <label
+                    >Bill amount (₹)<input
+                      id="gross"
+                      required
+                      type="number"
+                      min="499"
+                      step="0.01"
+                      placeholder="750" /></label
+                  ><label
+                    >Bill ID<input
+                      id="bill"
+                      placeholder="SF-101"
+                      maxlength="40"
+                  /></label>
+                </div>
+                <button id="check" class="wide">Coupon verify karein</button>
+              </form>
+              <div id="calc" class="notice" hidden></div>
+              <button id="redeem" hidden class="wide">
+                Payment mila · Redeem karein
+              </button>
+              <details>
+                <summary>Offer rules</summary>
+                <p>
+                  Ek mobile, ek din, ek coupon. Code issue hone ke 24 ghante ke
+                  andar Rs 499 ya zyada ke bill par use karein. Max. chhoot Rs
+                  150. Ek invoice par ek hi code.
+                </p>
+              </details>
+            </div>
+            <div class="panel center" id="stand">
+              <span class="over">StockistFlow Cafe</span>
+              <h2 style="margin: 9px 0">Scan karo, scratch karo</h2>
+              <span>₹499+ ke bill par 20% tak off</span>
+              <div><img id="qr" alt="Cafe registration QR" /></div>
+              <b id="tableLabel"></b>
+              <p class="sub">Max. ₹150 · 24 ghante tak valid · Demo</p>
+              <div class="hideprint">
+                <div class="flex" style="justify-content: center">
+                  <input
+                    aria-label="Table number"
+                    id="table"
+                    style="width: 72px; margin: 0"
+                    value="01"
+                    maxlength="3"
+                  /><a class="btn ghost" download="Cafe-QR.png" id="download"
+                    >QR download</a
+                  ><button id="print">Print</button>
+                </div>
+                <p class="sub">
+                  <a id="target" target="_blank" rel="noopener"></a>
+                </p>
+                <p class="notice" id="lan"></p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Aakhri 5 coupons</h3>
+            <div class="scroll" id="latest"></div>
+          </div>
+        </section>
+        <section class="panel" id="records" hidden>
+          <div class="flex between">
+            <h2 id="tableName"></h2>
+            <input
+              id="search"
+              type="search"
+              placeholder="Naam, number, code ya keyword"
+            /><button class="ghost" id="csv">CSV download</button>
+          </div>
+          <p class="sub" id="hint"></p>
+          <div class="scroll" id="rows"></div>
+        </section>
+        <section id="setup" hidden>
+          <div class="panel">
+            <h2>Google review link</h2>
+            <p>
+              Google Business Profile mein “Ask for reviews” ka link copy
+              karein. Link save karne par har paid customer ko ek hi option
+              dikhega.
+            </p>
+            <form id="links" class="formline">
+              <input
+                id="review"
+                type="url"
+                aria-label="Google review URL"
+                placeholder="https://g.page/r/.../review"
+              /><button>Save</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="flex between">
+              <h2>Google Sheets sync</h2>
+              <a id="sheet" class="btn ghost" target="_blank" rel="noopener"
+                >CRM Sheet kholein ↗</a
+              >
+            </div>
+            <p id="syncNote" class="notice"></p>
+            <p>
+              Google Sheet mein local CRM ki copy jayegi. Sheet mein manual edit
+              karne se local record nahi badlega. Ek hi laptop ko source
+              rakhein.
+            </p>
+            <ol>
+              <li>
+                Upar wali CRM Sheet kholein.
+                <b>Extensions → Apps Script</b> kholein. Sirf is nayi Sheet ke
+                khaali project mein code paste karein.
+              </li>
+              <li>
+                <button id="copy">Private Code.gs copy karein</button>
+                <small
+                  >Is code mein laptop ki secret key hai. Ise share mat
+                  karein.</small
+                ><textarea id="script" rows="5" readonly hidden></textarea>
+              </li>
+              <li>
+                Code save karein. Function <b>setup</b> select karke
+                <b>Run</b> karein. Apne Google account mein Sheets permission
+                approve karein.
+              </li>
+              <li>
+                <b>Deploy → New deployment → Web app</b> mein “Execute as me”
+                aur “Who has access: Anyone” chunein. Yeh sirf signed sync
+                requests ke liye hai. Sheet ki sharing restricted rakhein. Agar
+                organisation public endpoints allow nahi karti toh CSV use
+                karein.
+              </li>
+              <li>Deployment ka <b>/exec</b> link yahan paste karein.</li>
+            </ol>
+            <form class="formline" id="pair">
+              <input
+                id="url"
+                aria-label="Deployment URL"
+                required
+                type="url"
+                placeholder="https://script.google.com/macros/s/…/exec"
+              /><button>Connect</button>
+            </form>
+            <p><button class="ghost" id="sync">Abhi sync karein</button></p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="/owner.js"></script>
+  </body>
+</html>

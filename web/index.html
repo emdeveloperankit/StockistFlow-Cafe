@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hi-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StockistFlow Cafe · Scratch &amp; save</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/cup.svg" />
+  </head>
+  <body class="guest">
+    <main class="wrap">
+      <div class="flex between">
+        <span class="brand">StockistFlow Cafe</span
+        ><span class="pill" id="table"></span>
+      </div>
+      <div class="paper">
+        <div class="hero">
+          <span class="over">Gurugram &nbsp; / &nbsp; Cafe rewards</span>
+          <h1>Aaj ke bill par<br /><strong>20% tak off</strong></h1>
+          <p>Min. bill ₹499 &nbsp; · &nbsp; Max. chhoot ₹150</p>
+          <img alt="" src="/cup.svg" />
+        </div>
+        <div class="pad">
+          <form id="join">
+            <h3>Apna scratch card paayein</h3>
+            <label
+              >Aapka naam<input
+                name="name"
+                required
+                autocomplete="given-name"
+                maxlength="50"
+                placeholder="Jaise Riya"
+            /></label>
+            <div class="row">
+              <label
+                >Mobile (+91)<input
+                  name="phone"
+                  required
+                  type="tel"
+                  pattern="[6-9][0-9]{9}"
+                  maxlength="10"
+                  inputmode="numeric"
+                  placeholder="10 digits" /></label
+              ><label
+                >Birthday <small>(optional)</small
+                ><input
+                  name="bday"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="DD-MM"
+                  pattern="[0-9]{2}-[0-9]{2}"
+              /></label>
+            </div>
+            <label class="check"
+              ><input type="checkbox" required /><span
+                >Coupon aur visit record ke liye meri details cafe ke CRM mein
+                save kar sakte hain. Koi WhatsApp message nahi aayega.</span
+              ></label
+            >
+            <button class="wide">Scratch card kholo &nbsp; →</button>
+            <details class="sub">
+              <summary>Offer aur data ki shartein</summary>
+              <p>
+                Har mobile par ek din mein ek coupon. 24 ghante tak valid. 5%,
+                10%, 15% aur 20% chhoot ke chances 55%, 30%, 10% aur 5% hain.
+                Sirf ek baar use karein. Review dena optional hai.
+              </p>
+              <p>
+                Birthday se cafe ki internal list mein date dikhegi. Data dekhne
+                ya hatwane ke liye counter se baat karein. Demo mein sample
+                details use karein.
+              </p>
+            </details>
+          </form>
+          <section id="card" class="center" hidden>
+            <h3 id="prompt">Card ko scratch karein</h3>
+            <div class="ticket">
+              <b id="percent"></b><code id="code"></code
+              ><small id="expiry"></small
+              ><canvas id="film" aria-hidden="true"></canvas>
+            </div>
+            <button id="reveal" class="wide">Bina scratch kiye dikhao</button>
+            <div id="shown" hidden>
+              <p class="sub" id="tip"></p>
+              <button id="refresh" class="ghost wide">
+                Bill status check karein
+              </button>
+            </div>
+            <div id="after" hidden>
+              <h3>Aapka experience kaisa raha?</h3>
+              <div id="private">
+                <div class="rating" id="stars"></div>
+                <textarea
+                  id="note"
+                  maxlength="400"
+                  placeholder="Cafe ke liye private feedback (optional)"
+                  aria-label="Private feedback"
+                ></textarea
+                ><button id="save" class="wide" style="margin-top: 10px">
+                  Feedback save karein
+                </button>
+              </div>
+              <p id="saved" hidden>Shukriya! Feedback mil gaya.</p>
+              <p>
+                <a id="google" target="_blank" rel="noopener noreferrer" hidden
+                  >Google par honest review dein ↗</a
+                >
+              </p>
+              <small
+                >Review dena optional hai. Chhoot aapki rating se alag
+                hai.</small
+              >
+            </div>
+          </section>
+          <div id="error" role="alert" class="err"></div>
+        </div>
+      </div>
+      <div class="foot">
+        Local demo &nbsp; · &nbsp; Sample data hi use karein
+      </div>
+      <button id="again" hidden class="ghost wide" style="margin-top: 10px">
+        Doosra customer
+      </button>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

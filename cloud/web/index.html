@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StockistFlow Cafe · Scratch &amp; save</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/cup.svg" />
+  </head>
+  <body class="guest">
+    <main class="wrap">
+      <div class="flex between">
+        <span class="brand">StockistFlow Cafe</span
+        ><span class="pill" id="table"></span>
+      </div>
+      <div class="paper">
+        <div class="hero">
+          <span class="over">Cafe rewards</span>
+          <h1>Save up to<br /><strong>20% today</strong></h1>
+          <p>Min. bill ₹499 &nbsp; · &nbsp; Max. discount ₹150</p>
+          <img alt="" src="/cup.svg" />
+        </div>
+        <div class="pad">
+          <form id="join">
+            <h3>Get your scratch card</h3>
+            <label
+              >Your name<input
+                name="name"
+                required
+                autocomplete="given-name"
+                maxlength="50"
+                placeholder="e.g. Riya"
+            /></label>
+            <div class="row">
+              <label
+                >Mobile (+91)<input
+                  name="phone"
+                  required
+                  type="tel"
+                  pattern="[6-9][0-9]{9}"
+                  maxlength="10"
+                  inputmode="numeric"
+                  placeholder="10-digit number" /></label
+              ><label
+                >Birthday <small>(optional)</small
+                ><input
+                  name="bday"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="DD-MM"
+                  pattern="[0-9]{2}-[0-9]{2}"
+              /></label>
+            </div>
+            <label class="check"
+              ><input type="checkbox" name="consent" required /><span
+                >I agree to StockistFlow Cafe saving my details to manage my
+                coupon and visit history.</span
+              ></label
+            >
+            <label class="check"
+              ><input type="checkbox" name="whatsapp" /><span
+                >Send my coupon and a thank-you with a review link after payment on WhatsApp (optional). Demo delivery is limited to the verified test number.</span
+              ></label
+            >
+            <button class="wide">Get my scratch card &nbsp; →</button>
+            <details class="sub">
+              <summary>Offer terms and privacy</summary>
+              <p>
+                One coupon per phone number per day (IST), valid for 24 hours.
+                One coupon per bill. The chances of getting 5%, 10%, 15% or 20%
+                off are 55%, 30%, 10% and 5% respectively.
+              </p>
+              <p>
+                Your birthday helps us plan birthday offers. Ask the cafe to
+                view or delete your details or withdraw WhatsApp consent.
+              </p>
+            </details>
+          </form>
+          <section id="card" class="center" hidden>
+            <h3 id="prompt">Scratch to reveal your discount</h3>
+            <div class="ticket">
+              <b id="percent"></b><code id="code"></code
+              ><small id="expiry"></small
+              ><canvas id="film" aria-hidden="true"></canvas>
+            </div>
+            <button id="reveal" class="wide">Reveal without scratching</button>
+            <div id="shown" hidden>
+              <p class="sub" id="tip"></p>
+              <button id="refresh" class="ghost wide">
+                Check payment status
+              </button>
+            </div>
+            <div id="after" hidden>
+              <h3>How was your visit?</h3>
+              <a
+                id="google"
+                class="btn wide"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Review on Google Maps ↗
+              </a>
+              <div id="private">
+                <label for="note">Send private feedback to the cafe</label>
+                <div class="rating" id="stars"></div>
+                <textarea
+                  id="note"
+                  maxlength="400"
+                  placeholder="Tell us about your visit (optional)"
+                  aria-label="Private feedback"
+                ></textarea
+                ><button id="save" class="wide" style="margin-top: 10px">
+                  Send private feedback
+                </button>
+              </div>
+              <p id="saved" hidden>
+                Thank you! The cafe received your private feedback.
+              </p>
+              <small
+                >Reviews are optional. Your rating does not affect your
+                discount.</small
+              >
+            </div>
+          </section>
+          <div id="error" role="alert" class="err"></div>
+        </div>
+      </div>
+      <div class="foot">
+        Online demo &nbsp; · &nbsp; Use sample details only
+      </div>
+      <button id="again" hidden class="ghost wide" style="margin-top: 10px">
+        Next customer
+      </button>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
+

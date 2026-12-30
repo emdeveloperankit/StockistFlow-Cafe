@@ -1,0 +1,26 @@
+{
+  "name": "stockistflow",
+  "version": "1.0.0",
+  "description": "StockistFlow Cafe Rewards · local pilot",
+  "main": "server.cjs",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "start": "node server.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

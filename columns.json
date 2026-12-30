@@ -1,0 +1,6 @@
+{
+"Customers":["Customer ID","Naam","Mobile (+91)","Birthday DD-MM","Pehli entry IST","Aakhri entry IST","Registrations","Paid bills","Net spend INR","Last payment IST"],
+"Coupons":["Coupon ID","Customer ID","Code","Offer %","Table","Issue IST","Expiry IST","Status","Bill ID","Gross INR","Discount INR","Net INR","Redeemed IST"],
+"Feedback":["Feedback ID","Customer ID","Coupon ID","Rating / 5","Private feedback","Entry IST"],
+"Followups":["Customer ID","Birthday","Last payment IST","Next check IST","Action"]
+}

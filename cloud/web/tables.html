@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Table QR codes · StockistFlow Cafe</title>
+    <link rel="icon" href="/cup.svg" />
+    <link rel="stylesheet" href="/tables.css" />
+    <script defer src="/tables.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="/cup.svg" alt="" width="48" height="48" />StockistFlow Cafe
+        </div>
+        <div class="tools">
+          <a
+            class="outline"
+            download
+            href="/codes/StockistFlow-Tables-01-10.zip"
+            >Download all (.zip)</a
+          >
+          <button id="all">Print all</button>
+        </div>
+      </header>
+      <section class="intro">
+        <h1>Table QR codes</h1>
+        <p>
+          Scan your table’s code to claim a scratch card. Click any code to
+          enlarge it.
+        </p>
+      </section>
+      <section id="grid" aria-label="Tables 01 to 10"></section>
+    </main>
+    <template id="card">
+      <article>
+        <div class="label">
+          <h2></h2>
+          <button class="zoom" aria-label="Enlarge">⤢</button>
+        </div>
+        <button class="code"><img width="640" height="640" alt="" /></button>
+        <div class="actions">
+          <a class="open" target="_blank" rel="noopener">Open ↗</a>
+          <a class="download" download>Download</a>
+          <button class="print">Print</button>
+        </div>
+        <div class="paper">
+          StockistFlow Cafe<br />Scan to claim your scratch card
+        </div>
+      </article>
+    </template>
+    <dialog aria-labelledby="title">
+      <div class="label">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <img id="large" alt="" />
+      <div class="actions">
+        <a class="open" target="_blank" rel="noopener">Open ↗</a>
+        <a class="download" download>Download</a>
+        <button class="print">Print</button>
+      </div>
+    </dialog>
+  </body>
+</html>
